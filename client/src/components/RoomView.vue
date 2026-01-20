@@ -82,12 +82,15 @@ onBeforeUnmount(() => {
         @navigate-right="navigateRight"
       />
 
-      <Bookshelf
-        :room-index="currentRoomIndex"
-        :books="roomBooks"
-        @open-book="openBook"
-        @add-book="openNewBook"
-      />
+      <Transition name="room-slide" mode="out-in">
+        <Bookshelf
+          :key="currentRoomIndex"
+          :room-index="currentRoomIndex"
+          :books="roomBooks"
+          @open-book="openBook"
+          @add-book="openNewBook"
+        />
+      </Transition>
     </div>
 
     <BookModal v-if="selectedBook" :book="selectedBook" @close="closeBook" />
@@ -127,5 +130,21 @@ onBeforeUnmount(() => {
 
 .stage {
   position: relative;
+  overflow: hidden;
+}
+
+.room-slide-enter-active,
+.room-slide-leave-active {
+  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 350ms ease;
+}
+
+.room-slide-enter-from {
+  transform: translateX(120px);
+  opacity: 0;
+}
+
+.room-slide-leave-to {
+  transform: translateX(-120px);
+  opacity: 0;
 }
 </style>
