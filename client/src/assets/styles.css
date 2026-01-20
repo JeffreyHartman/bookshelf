@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg-top: #e8dcc4;
+  --bg-bottom: #f5f5dc;
+
+  --ink: #2b2119;
+  --muted: rgba(43, 33, 25, 0.75);
+
+  --wood-1: #654321;
+  --wood-2: #8b4513;
+  --wood-3: #a0522d;
+
+  --cream: #f5f5dc;
+  --paper: #fffaf0;
+
+  --accent: #2e4a3f;
+
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.18);
+  --shadow-tight: 0 6px 16px rgba(0, 0, 0, 0.22);
+
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Work Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  background: linear-gradient(to bottom, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+/* subtle paper texture + vignette */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      circle at 35% 25%,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.0) 55%
+    ),
+    radial-gradient(
+      circle at 60% 80%,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.0) 60%
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.06'/></svg>");
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 240px rgba(0, 0, 0, 0.15);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: 'Crimson Pro', Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+/* generic UI helpers */
+.ui-btn {
+  border: 1px solid rgba(43, 33, 25, 0.2);
+  background: rgba(255, 250, 240, 0.6);
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.ui-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 250, 240, 0.78);
+  border-color: rgba(43, 33, 25, 0.28);
+}
+
+.ui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ui-card {
+  border-radius: var(--radius);
+  background: rgba(255, 250, 240, 0.72);
+  border: 1px solid rgba(43, 33, 25, 0.14);
+  box-shadow: var(--shadow-soft);
+}
+
+.ui-field {
+  width: 100%;
+  border: 1px solid rgba(43, 33, 25, 0.18);
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ui-field:focus {
+  border-color: rgba(46, 74, 63, 0.55);
+  box-shadow: 0 0 0 4px rgba(46, 74, 63, 0.15);
+}
+
+.ui-label {
+  font-weight: 600;
+  color: rgba(43, 33, 25, 0.85);
+  font-size: 13px;
+}
+
+.ui-help {
+  color: rgba(43, 33, 25, 0.65);
+  font-size: 12px;
+}
+
+.ui-error {
+  color: #7a1c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
