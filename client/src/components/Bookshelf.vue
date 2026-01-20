@@ -56,10 +56,14 @@ const booksForShelf = (shelfIndex) =>
 
 @media (max-width: 768px) {
   .shelf {
-    padding: 10px 10px 18px;
+    width: 100%;
+    padding: 8px 10px 90px;
   }
   .frame {
-    padding: 12px 10px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    gap: 8px;
+    overflow: hidden;
   }
 }
 </style>

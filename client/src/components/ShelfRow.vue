@@ -105,18 +105,33 @@ const booksBySlot = computed(() => {
 }
 
 @media (max-width: 768px) {
+  .row {
+    overflow: hidden;
+  }
+
   .books {
     justify-content: flex-start;
     overflow-x: auto;
-    padding-bottom: 8px;
-    --book-w: 60px;
-    --slot-h: 190px;
+    overflow-y: hidden;
+    padding: 10px 8px 8px;
+    --book-w: 52px;
+    --slot-h: 170px;
+    min-height: 190px;
+    gap: 2px;
   }
+
+  .slot-wrap {
+    flex-shrink: 0;
+  }
+
   .books::-webkit-scrollbar {
-    height: 10px;
+    height: 6px;
+  }
+  .books::-webkit-scrollbar-track {
+    background: transparent;
   }
   .books::-webkit-scrollbar-thumb {
-    background: rgba(43, 33, 25, 0.18);
+    background: rgba(43, 33, 25, 0.22);
     border-radius: 999px;
   }
 }

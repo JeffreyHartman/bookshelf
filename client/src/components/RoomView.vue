@@ -2,6 +2,7 @@
 import { onMounted, onBeforeUnmount, ref, computed, watch } from 'vue'
 import { useBookStore } from '../stores/bookStore'
 import NavigationArrows from './NavigationArrows.vue'
+import MobileNavigation from './MobileNavigation.vue'
 import Bookshelf from './Bookshelf.vue'
 import BookModal from './BookModal.vue'
 import NewBookForm from './NewBookForm.vue'
@@ -20,6 +21,12 @@ const hasLeftRoom = computed(() => currentRoomIndex.value > 0)
 const hasRightRoom = computed(() => currentRoomIndex.value < totalRooms.value - 1)
 
 const roomBooks = computed(() => store.getBooksByRoom(currentRoomIndex.value))
+
+function navigateTo(roomIndex) {
+  if (roomIndex >= 0 && roomIndex < totalRooms.value) {
+    currentRoomIndex.value = roomIndex
+  }
+}
 
 function navigateLeft() {
   if (!hasLeftRoom.value) return
@@ -92,6 +99,13 @@ onBeforeUnmount(() => {
         />
       </Transition>
     </div>
+
+    <MobileNavigation
+      v-if="totalRooms > 1"
+      :current-room="currentRoomIndex"
+      :total-rooms="totalRooms"
+      @navigate-to="navigateTo"
+    />
 
     <BookModal v-if="selectedBook" :book="selectedBook" @close="closeBook" />
 

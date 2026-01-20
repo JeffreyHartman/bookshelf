@@ -96,17 +96,7 @@ const emit = defineEmits(['navigate-left', 'navigate-right'])
 
 @media (max-width: 768px) {
   .arrows-wrap {
-    padding: 0 12px;
-  }
-
-  .arrow {
-    width: 48px;
-    height: 48px;
-  }
-
-  .arrow-icon {
-    width: 24px;
-    height: 24px;
+    display: none;
   }
 }
 </style>

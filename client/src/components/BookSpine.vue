@@ -130,4 +130,22 @@ const titleColor = computed(() => {
   line-height: 1;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
 }
+
+@media (max-width: 768px) {
+  .book {
+    border-radius: 6px;
+    border-left-width: 2px;
+  }
+
+  .title {
+    font-size: 11px;
+    padding: 8px 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .author {
+    font-size: 12px;
+    bottom: 6px;
+  }
+}
 </style>

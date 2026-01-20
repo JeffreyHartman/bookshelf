@@ -53,4 +53,15 @@ const emit = defineEmits(['add'])
   transform: translateY(-2px) scale(1.1);
   color: rgba(139, 69, 19, 0.55);
 }
+
+@media (max-width: 768px) {
+  .slot {
+    border-radius: 6px;
+    border-width: 1.5px;
+  }
+
+  .icon {
+    font-size: 24px;
+  }
+}
 </style>
