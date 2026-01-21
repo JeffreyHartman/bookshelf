@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
 import dotenv from 'dotenv'
+import os from 'node:os'
 
 dotenv.config({ path: path.join(path.dirname(fileURLToPath(import.meta.url)), '.env') })
 
@@ -190,8 +191,6 @@ app.delete('/api/books/:id', (req, res) => {
     res.status(500).json({ error: 'Failed to delete book' })
   }
 })
-
-import os from 'node:os'
 
 function getNetworkAddress() {
   const interfaces = os.networkInterfaces()

@@ -72,6 +72,9 @@ onBeforeUnmount(() => {
 
 .panel {
   width: min(640px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
   border-radius: 18px;
   background: rgba(255, 250, 240, 0.92);
   border: 1px solid rgba(43, 33, 25, 0.18);
@@ -131,6 +134,8 @@ onBeforeUnmount(() => {
 
 .content {
   padding: 16px;
+  overflow-y: auto;
+  flex: 1;
 }
 
 @media (max-width: 768px) {

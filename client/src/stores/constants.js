@@ -5,8 +5,16 @@ export const categories = [
   { id: 'poultry-sciences', label: 'Poultry Sciences', emoji: '🐔' },
   { id: 'preserves', label: 'Preserves & Canning', emoji: '🍯' },
   { id: 'theology', label: 'Theology', emoji: '✝️' },
+  { id: 'fiction', label: 'Fiction', emoji: '📚' },
+  { id: 'fantasy', label: 'Fantasy & Sci-Fi', emoji: '🐉' },
+  { id: 'mystery', label: 'Mystery & Thriller', emoji: '🔍' },
+  { id: 'romance', label: 'Romance', emoji: '🌹' },
+  { id: 'historical', label: 'Historical Fiction', emoji: '⏳' },
+  { id: 'poetry', label: 'Poetry', emoji: '✍️' },
   { id: 'literary-studies', label: 'Literary Studies', emoji: '📖' },
   { id: 'family', label: 'Family Archives', emoji: '👨‍👩‍👧‍👦' },
+  { id: 'adventures', label: 'Adventures & Travel', emoji: '🗺️' },
+  { id: 'recipes', label: 'Recipes & Cooking', emoji: '🍳' },
   { id: 'misc', label: 'Miscellaneous', emoji: '📦' }
 ]
 
